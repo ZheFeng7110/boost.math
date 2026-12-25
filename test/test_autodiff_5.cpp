@@ -117,8 +117,16 @@ void digamma_hpp() {
   }
 }
 
+// The derivative in x is x^(a-1) (1-x)^(b-1), evaluated with mpmath.  The rounding error of 1 - x matters here:
+void beta_derivative_large_b() {
+  const double x = std::ldexp(1 + std::ldexp(1.0, -23), -40);
+  const auto y = boost::math::beta(2.0, std::ldexp(1.0, 40), make_fvar<double, 1>(x));
+  CHECK_RELATIVE_ERROR(3.345844026367622062538469439103e-13, y.derivative(1u), 16 * std::numeric_limits<double>::epsilon());
+}
+
 int main()
 {
+   beta_derivative_large_b();
    boost::mp11::mp_for_each<boost::mp11::mp_transform<boost::mp11::mp_identity, all_float_types>>([](auto t) { binomial_hpp<typename decltype(t)::type>(); });
    boost::mp11::mp_for_each<boost::mp11::mp_transform<boost::mp11::mp_identity, all_float_types>>([](auto t) { cbrt_hpp<typename decltype(t)::type>(); });
 #if !defined(__APPLE__)
