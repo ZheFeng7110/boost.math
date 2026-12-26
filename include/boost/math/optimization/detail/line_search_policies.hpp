@@ -121,6 +121,7 @@ public:
                       const std::vector<RealType>& p,
                       RealType f_x) const
   {
+    BOOST_MATH_STD_USING
     RealType gTp0 = dot(g, p);
     RealType alpha_prev{0};
     RealType f_prev = f_x;
@@ -171,6 +172,7 @@ private:
                 RealType alpha_lo,
                 RealType alpha_hi) const
   {
+    BOOST_MATH_STD_USING
     ArgumentContainer x_trial;
     std::vector<RealType> g_trial(p.size());
 

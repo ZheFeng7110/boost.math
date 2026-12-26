@@ -43,12 +43,9 @@ bool roots_less(const Real& lhs, const Real& rhs)
 // access to that paper!
 BOOST_MATH_EXPORT template <typename Real>
 std::array<Real, 3> cubic_roots(Real a, Real b, Real c, Real d) {
-    using std::abs;
-    using std::acos;
+    BOOST_MATH_STD_USING
     using std::cbrt;
-    using std::cos;
     using std::fma;
-    using std::sqrt;
     std::array<Real, 3> roots = {std::numeric_limits<Real>::quiet_NaN(),
                                  std::numeric_limits<Real>::quiet_NaN(),
                                  std::numeric_limits<Real>::quiet_NaN()};
