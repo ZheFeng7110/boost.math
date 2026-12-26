@@ -11,6 +11,7 @@
 #include <iostream>
 #endif
 #include <boost/math/special_functions/expm1.hpp>
+#include <boost/math/special_functions/fpclassify.hpp>
 #include <boost/math/special_functions/sin_pi.hpp>
 #include <boost/math/special_functions/cos_pi.hpp>
 #include <boost/math/constants/constants.hpp>
@@ -150,6 +151,11 @@ std::pair<Real, Real> ooura_cos_node_and_weight(long n, Real h, Real alpha)
     auto eta = p.first;
     auto eta_prime = p.second;
     Real expm1_meta = expm1(-eta);
+    // In the negative tail expm1 can overflow before Real runs out of
+    // range. Use the limiting node and weight to avoid infinity/infinity.
+    if ((BOOST_MATH_NAMESPACE::isinf)(expm1_meta)) {
+        return {Real(0), Real(0)};
+    }
     Real exp_meta = exp(-eta);
     Real node = pi<Real>()*(Real(1)/Real(2)-n)/expm1_meta;
 

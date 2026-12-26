@@ -333,6 +333,13 @@ void test_zero_levels()
 
 int main()
 {
+    // At level zero the negative tail overflows expm1 in double precision.
+    using boost::math::quadrature::detail::ooura_cos_node_and_weight;
+    using boost::math::quadrature::detail::calculate_ooura_alpha;
+    auto const tail = ooura_cos_node_and_weight(-8, 1.0, calculate_ooura_alpha(1.0));
+    CHECK_TRUE(tail.first == 0);
+    CHECK_TRUE(tail.second == 0);
+
     test_cos_integral1<float>();
     test_cos_integral1<double>();
     test_cos_integral1<long double>();
